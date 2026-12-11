@@ -5,7 +5,8 @@
 ;;
 ;; Keywords: faces, editing, emulating
 ;; Package-Requires: ((emacs "24.3"))
-;; Original Author: Taiki SUGAWARA <buzz.taiki@gmail.com>
+;; Version: 1.0.0
+;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;;
 ;; Copyright (C) 2024-2026 by James Cherti | https://www.jamescherti.com/
 ;; Copyright (C) 2002, 2008-2021 by Taiki SUGAWARA <buzz.taiki@gmail.com>
@@ -143,7 +144,7 @@ if `truncate-lines' is non-nil."
       (remove-hook 'kill-buffer-hook #'cursorcolumn-clear t))))
 
 ;;;###autoload
-(define-global-minor-mode cursorcolumn-global-mode
+(define-globalized-minor-mode cursorcolumn-global-mode
   cursorcolumn-mode
   (lambda ()
     (unless (minibufferp)
@@ -381,8 +382,7 @@ If POINT is nil, use the current buffer point."
                 (when (and (not truncate-lines)
                            (>= (1+ column) (window-width))
                            (>= column (cursorcolumn-current-column))
-                           (not (cursorcolumn-into-fringe-p))
-                           )
+                           (not (cursorcolumn-into-fringe-p)))
                   (delete-overlay ovr)))
                (t
                 (cond
